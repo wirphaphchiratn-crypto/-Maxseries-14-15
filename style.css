@@ -1,0 +1,129 @@
+/* การตั้งค่าพื้นฐาน */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: 'Kanit', sans-serif;
+}
+
+/* พื้นหลังรูปภาพ */
+.background-overlay {
+    background-image: url(https://cdn.discordapp.com/attachments/1268647057195798529/1482950184953581578/1773633072769.jpg?ex=69b8d07b&is=69b77efb&hm=04b7de74f232fa6c8c81f3543675a6f35cbba04554365653a37cd7a5b3eb9127&); /* ชื่อไฟล์รูปพื้นหลังของคุณ */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* กล่องสีขาวไล่เฉด (โปร่งใสจากล่างขึ้นบน) */
+.container {
+    background: linear-gradient(to top, 
+                rgba(255, 255, 255, 0.1) 0%, 
+                rgba(255, 255, 255, 0.9) 60%, 
+                rgba(255, 255, 255, 1) 100%);
+    
+    width: 100%;
+    max-width: 450px;
+    padding: 40px 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    text-align: center;
+    backdrop-filter: blur(8px); /* ทำให้พื้นหลังเบลอสวยๆ */
+}
+
+/* ส่วนโลโก้ */
+.logo-box {
+    margin-bottom: 15px;
+}
+
+.main-logo {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* หัวข้อ */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.header h2 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* ช่องกรอกข้อความ */
+.input-area {
+    margin-bottom: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 140px;
+    padding: 15px;
+    border: 2px solid #111; /* ขอบเข้มตามตัวอย่าง */
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Kanit', sans-serif;
+    resize: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+textarea:focus {
+    border-color: #007bff;
+}
+
+/* ปุ่มส่งสีน้ำเงิน */
+button {
+    width: 100%;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    background-color: #ccc;
+}
+
+/* สถานะและหมายเหตุ */
+#form-status {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.footer-note {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #555;
+    font-style: italic;
+}

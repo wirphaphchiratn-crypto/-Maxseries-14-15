@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แสดงความคิดเห็นทริป Maxseries 14-15</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-overlay">
+        <div class="container">
+            
+            <div class="logo-box">
+                <img src=https://cdn.discordapp.com/attachments/1268647057195798529/1482950184320368690/1773633073077.jpg?ex=69b8d07b&is=69b77efb&hm=b2d41a4a1b049bcb830a4f7b4635a152a625b7c9b8761259dd2c3cd55483e51a& alt="Logo" class="main-logo">
+            </div>
+
+            <div class="header">
+                <i class="fa-regular fa-comment-dots"></i>
+                <h2>แสดงความคิดเห็น (ไม่ระบุตัวตน)</h2>
+            </div>
+
+            <form action=https://formspree.io/f/mbdzzjen method="POST" id="comment-form">
+                
+                <div class="input-area">
+                    <textarea 
+                        name="ความคิดเห็น" 
+                        id="comment-input" 
+                        placeholder="พิมพ์ความคิดเห็นของคุณที่นี่..." 
+                        required></textarea>
+                </div>
+
+                <button type="submit" id="submit-button">
+                    <span>ส่งข้อความ</span>
+                </button>
+
+            </form>
+
+            <div id="form-status"></div>
+
+            <p class="footer-note">ข้อมูลของคุณจะถูกเก็บเป็นความลับและไม่ระบุตัวตน</p>
+
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("comment-form");
+        const status = document.getElementById("form-status");
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+            const data = new FormData(event.target);
+            
+            // เปลี่ยนปุ่มเป็นกำลังส่ง
+            const btn = document.getElementById("submit-button");
+            btn.innerHTML = "กำลังส่ง...";
+            btn.disabled = true;
+
+            fetch(event.target.action, {
+                method: form.method,
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            }).then(response => {
+                if (response.ok) {
+                    status.innerHTML = "✅ ส่งความคิดเห็นเรียบร้อยแล้ว!";
+                    status.style.color = "#28a745";
+                    form.reset();
+                } else {
+                    status.innerHTML = "❌ เกิดข้อผิดพลาด (ตรวจสอบ ID Formspree)";
+                    status.style.color = "#dc3545";
+                }
+            }).catch(error => {
+                status.innerHTML = "❌ ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้";
+                status.style.color = "#dc3545";
+            }).finally(() => {
+                btn.innerHTML = "ส่งข้อความ";
+                btn.disabled = false;
+            });
+        }
+        form.addEventListener("submit", handleSubmit);
+    </script>
+
+</body>
+</html>
